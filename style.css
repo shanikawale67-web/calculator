@@ -1,86 +1,49 @@
-let current = "";       
-let previous = "";      
-let operator = "";     
-let showingResult = false;
-
-const display = document.getElementById("display");
-
-
-function updateDisplay() {
-  const text = `${previous} ${operator} ${current}`.trim();
-  display.textContent = text || "0";
+ body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background: white;
+  font-family: Arial, sans-serif;
 }
 
-
-function pressNumber(num) {
-  if (showingResult) {               
-    current = "";
-    showingResult = false;
-  }
-  if (num === "." && current.includes(".")) return; 
-
-  if (num === "." && current === "") current = "0.";
-  else if (current === "0" && num !== ".") current = num;
-  else current += num;
-
-  updateDisplay();
+.calculator {
+  width: 280px;
+  padding: 20px;
+  background: black;
+  border-radius: 15px;
 }
 
-
-function pressOperator(op) {
-  if (current === "Error") return;
-  if (current === "" && previous === "") return;
-
-  if (current !== "") {
-    if (previous !== "") calculate();  
-    if (current === "Error") return;
-    previous = current;
-    current = "";
-  }
-  operator = op;
-  showingResult = false;
-  updateDisplay();
+#display {
+  background:lightyellow;
+  font-size: 28px;
+  text-align: right;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
 }
 
-
-function calculate() {
-  if (previous === "" || current === "") return;
-
-  const a = Number(previous);
-  const b = Number(current);
-  let result;
-
-  if (operator === "+") result = a + b;
-  if (operator === "-") result = a - b;
-  if (operator === "*") result = a * b;
-  if (operator === "/") result = b === 0 ? "Error" : a / b;
-
-  
-  if (result !== "Error") result = Number(result.toFixed(10));
-
-  current = String(result);
-  previous = "";
-  operator = "";
-  showingResult = true;
-  updateDisplay();
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 10px;
 }
 
-
-function clearAll() {
-  current = "";
-  previous = "";
-  operator = "";
-  showingResult = false;
-  updateDisplay();
+button {
+  padding: 18px 0;
+  font-size: 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: white;
 }
 
+button:hover    { opacity: 0.8; }
+.wide           { grid-column: span 2; }  
+.operator       { background: gray; color: white; }
+.equal          { background: skyblue; color: white; }
+          
 
-function deleteLast() {
-  if (showingResult) return clearAll();
-
-  if (current !== "") current = current.slice(0, -1);
-  else operator = "", current = previous, previous = "";
-
-  if (current === "-") current = "";
-  updateDisplay();
-}
